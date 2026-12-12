@@ -652,25 +652,47 @@ export const App: React.FC = () => {
                 <span className="text-[#B5B5B5]">#</span> experience
               </p>
 
-              <div className="flex flex-col gap-2.5">
-                {experiences.map((exp, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[15px] leading-snug"
-                  >
-                    <div>
-                      <span className="text-[#0A0A0A]">
-                        {exp.company}
-                      </span>
-                      <span className="text-[#737373]">
-                        , {exp.role}
+              <div className="flex flex-col gap-3">
+                {Array.from(
+                  experiences.reduce((groups, exp) => {
+                    const list = groups.get(exp.company) ?? [];
+                    list.push(exp);
+                    groups.set(exp.company, list);
+                    return groups;
+                  }, new Map<string, typeof experiences>())
+                ).map(([company, roles]) =>
+                  roles.length === 1 ? (
+                    <div
+                      key={company}
+                      className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[15px] leading-snug"
+                    >
+                      <div>
+                        <span className="text-[#0A0A0A]">{company}</span>
+                        <span className="text-[#737373]">, {roles[0].role}</span>
+                      </div>
+                      <span className="text-[14px] text-[#737373] shrink-0 tabular-nums">
+                        {roles[0].period}
                       </span>
                     </div>
-                    <span className="text-[14px] text-[#737373] shrink-0 tabular-nums">
-                      {exp.period}
-                    </span>
-                  </div>
-                ))}
+                  ) : (
+                    <div key={company} className="flex flex-col gap-1.5 text-[15px] leading-snug">
+                      <span className="text-[#0A0A0A]">{company}</span>
+                      <div className="flex flex-col gap-1.5 pl-3">
+                        {roles.map((item) => (
+                          <div
+                            key={`${company}-${item.role}`}
+                            className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6"
+                          >
+                            <span className="text-[#737373]">{item.role}</span>
+                            <span className="text-[14px] text-[#737373] shrink-0 tabular-nums">
+                              {item.period}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                )}
               </div>
             </div>
           </section>
