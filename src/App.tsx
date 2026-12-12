@@ -3,8 +3,7 @@ import {
   ArrowUpRight, 
   ChevronDown,
   Copy,
-  Check,
-  GraduationCap
+  Check
 } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { experiences } from '@/data/experience';
@@ -617,7 +616,7 @@ export const App: React.FC = () => {
               </a>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col divide-y divide-[#E8E8E8]">
               {articles.map((post, idx) => {
                 const formattedDate = post.pubDate
                   ? new Date(post.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', {
@@ -627,45 +626,30 @@ export const App: React.FC = () => {
                   : '';
 
                 return (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-[#E8E8E8] bg-white/70 hover:border-[#D4D4D4] transition-colors"
-                  >
+                  <div key={idx} className="py-3.5 first:pt-0 last:pb-0">
                     <button 
                       type="button"
                       aria-expanded={openBlogIdx === idx}
                       aria-controls={`blog-panel-${idx}`}
                       onClick={() => setOpenBlogIdx(openBlogIdx === idx ? null : idx)}
-                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group select-none px-4 py-3.5 sm:px-5 sm:py-4"
+                      className="w-full flex items-baseline justify-between gap-4 text-left cursor-pointer group select-none py-1 transition-colors"
                     >
-                      <div className="flex flex-col gap-2 pr-2">
-                        <span className="text-[15px] font-medium text-[#0A0A0A] group-hover:text-neutral-700 transition-colors leading-snug">
-                          {post.title}
-                        </span>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {formattedDate && formattedDate !== 'Invalid Date' && (
-                            <span className="font-mono text-[11px] text-[#6B6B6B] mr-1">
-                              {formattedDate}
-                            </span>
-                          )}
-                          {post.categories?.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-mono text-[11px] text-[#525252] bg-[#F5F5F4] border border-[#EBEBEA] px-2 py-0.5 rounded-md"
-                            >
-                              {tag.toLowerCase()}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="shrink-0 text-[#6B6B6B] group-hover:text-[#0A0A0A] transition-colors">
+                      <span className="text-[15px] font-medium text-[#0A0A0A] group-hover:text-[#525252] transition-colors leading-snug">
+                        {post.title}
+                      </span>
+                      <div className="shrink-0 flex items-center gap-3 text-[#737373] group-hover:text-[#0A0A0A] transition-colors">
+                        {formattedDate && formattedDate !== 'Invalid Date' && (
+                          <span className="font-mono text-[12px] tabular-nums">
+                            {formattedDate}
+                          </span>
+                        )}
                         <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-200 ${openBlogIdx === idx ? 'rotate-180' : ''}`} />
                       </div>
                     </button>
 
                     {openBlogIdx === idx && (
-                      <div id={`blog-panel-${idx}`} className="border-t border-[#F0F0EE] px-4 py-3.5 sm:px-5 text-[14px] text-[#404040] leading-[1.65]">
-                        <p className="mb-3 max-w-[62ch]">{post.description}</p>
+                      <div id={`blog-panel-${idx}`} className="pt-2 pb-1 text-[14px] text-[#404040] leading-[1.65] max-w-[62ch]">
+                        <p className="mb-2.5">{post.description}</p>
                         <a 
                           href={post.link}
                           target="_blank"
@@ -684,78 +668,51 @@ export const App: React.FC = () => {
 
           {/* Experience Section */}
           <section id="experience" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-12 sm:pb-14">
-            <p className="mb-6 font-mono text-[15px] text-[#6B6B6B]">
+            <p className="mb-7 font-mono text-[15px] text-[#6B6B6B]">
               <span className="text-[#9E9E9E]">#</span> experience
             </p>
 
-            <div className="flex flex-col gap-4">
-              {experiences.map((exp, index) => {
-                const isCurrent = exp.period.toLowerCase().includes('present');
-                return (
-                  <article
-                    key={index}
-                    className="rounded-xl border border-[#E8E8E8] bg-white/70 hover:border-[#D4D4D4] transition-colors p-4 sm:p-5"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-4">
-                      <div className="flex items-start gap-3">
-                        <div className="mt-0.5 h-9 w-9 rounded-lg border border-[#EBEBEA] bg-[#F5F5F4] flex items-center justify-center shrink-0 overflow-hidden">
-                          {exp.logo ? (
-                            <img
-                              src={exp.logo}
-                              alt=""
-                              className="h-6 w-6 object-contain"
-                            />
-                          ) : (
-                            <GraduationCap aria-hidden="true" className="h-4 w-4 text-[#525252]" />
-                          )}
-                        </div>
-                        <div className="flex flex-col">
-                          <h3 className="text-[15px] font-semibold text-[#0A0A0A] leading-snug">
-                            {exp.role}
-                          </h3>
-                          <span className="text-[13.5px] font-medium text-[#525252]">
-                            {exp.company}
-                          </span>
-                        </div>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 self-start font-mono text-[11.5px] text-[#525252] bg-[#F5F5F4] border border-[#EBEBEA] px-2.5 py-1 rounded-md shrink-0">
-                        {isCurrent && (
-                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        )}
-                        {exp.period}
-                      </span>
-                    </div>
-
-                    <ul className="mt-3.5 space-y-2 text-[14px] text-[#404040] leading-[1.65] max-w-[64ch]">
+            <div className="flex flex-col gap-9">
+              {experiences.map((exp, index) => (
+                <div
+                  key={index}
+                  className="grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1.5 sm:gap-8 items-baseline"
+                >
+                  <div className="font-mono text-[12px] text-[#737373] tabular-nums">
+                    {exp.period}
+                  </div>
+                  <div className="flex flex-col">
+                    <h3 className="text-[15px] font-semibold text-[#0A0A0A] leading-snug">
+                      {exp.role}
+                    </h3>
+                    <span className="text-[13.5px] text-[#525252] mt-0.5">
+                      {exp.company}
+                    </span>
+                    <div className="mt-2.5 space-y-2 text-[14px] text-[#404040] leading-[1.65] max-w-[60ch]">
                       {exp.description.map((item, dIdx) => (
-                        <li key={dIdx} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="font-mono text-[#9E9E9E] select-none shrink-0">
-                            ↳
-                          </span>
-                          <span>
-                            {item.includes('himasisfoupnvy.com') ? (
-                              <>
-                                {item.split('himasisfoupnvy.com')[0]}
-                                <a
-                                  href="https://www.himasisfoupnvy.com"
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-[#0A0A0A] font-medium underline underline-offset-2 decoration-[#C4C4C4] hover:decoration-[#0A0A0A] transition-colors"
-                                >
-                                  himasisfoupnvy.com
-                                </a>
-                                {item.split('himasisfoupnvy.com')[1]}
-                              </>
-                            ) : (
-                              item
-                            )}
-                          </span>
-                        </li>
+                        <p key={dIdx}>
+                          {item.includes('himasisfoupnvy.com') ? (
+                            <>
+                              {item.split('himasisfoupnvy.com')[0]}
+                              <a
+                                href="https://www.himasisfoupnvy.com"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-[#0A0A0A] underline underline-offset-2 decoration-[#C4C4C4] hover:decoration-[#0A0A0A] transition-colors"
+                              >
+                                himasisfoupnvy.com
+                              </a>
+                              {item.split('himasisfoupnvy.com')[1]}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </p>
                       ))}
-                    </ul>
-                  </article>
-                );
-              })}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
 
