@@ -3,7 +3,7 @@ import code124Logo from "@/assets/pictures/code124.png";
 
 export const experiences: Experience[] = [
     {
-        company: "Code124 (student club)",
+        company: "Code124",
         role: "Quality Assurance Engineer",
         period: "Jan. 2026 – Present",
         logo: code124Logo,
@@ -13,8 +13,8 @@ export const experiences: Experience[] = [
         ]
     },
     {
-        company: 'Universitas Pembangunan Nasional "Veteran" Yogyakarta',
-        role: "Assistant Lecturer / Teaching Assistant",
+        company: 'UPN "Veteran" Yogyakarta',
+        role: "Assistant Lecturer",
         period: "Feb. 2026 – Jun. 2026",
         description: [
             "Assisted faculty in delivering lecture material and graded coursework for backend web development, breaking down core architectural concepts across Laravel and Express.js in classroom sessions.",
@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
         ]
     },
     {
-        company: "Code124 (student club)",
+        company: "Code124",
         role: "Back End Developer",
         period: "Jul. 2025 – Jan. 2026",
         logo: code124Logo,
