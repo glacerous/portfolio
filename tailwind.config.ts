@@ -25,8 +25,9 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ["Geist", "Inter", "system-ui", "-apple-system", "sans-serif"],
+                sans: ["Figtree", "system-ui", "-apple-system", "sans-serif"],
                 mono: ["Geist Mono", "ui-monospace", "monospace"],
+                serif: ["Newsreader", "Georgia", "serif"],
                 handwriting: ["Caveat", "cursive"],
             },
             keyframes: {
