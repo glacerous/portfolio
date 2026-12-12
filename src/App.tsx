@@ -601,75 +601,96 @@ export const App: React.FC = () => {
           </section>
 
           {/* Blogs Section (Accordion list style matching reference) */}
-          <section id="blogs" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-10 sm:pb-12">
+          <section id="blogs" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-12 sm:pb-14">
             <div className="flex items-center justify-between mb-5">
-              <p className="font-mono text-[15px] text-[#8A8A8A]">
-                <span className="text-[#B5B5B5]">#</span> blogs
+              <p className="font-mono text-[15px] text-[#6B6B6B]">
+                <span className="text-[#9E9E9E]">#</span> blogs
               </p>
               <a 
                 href="https://medium.com/@azzakyraihan" 
                 target="_blank" 
                 rel="noreferrer"
-                className="font-mono text-xs text-[#8A8A8A] hover:text-[#0A0A0A] inline-flex items-center gap-1 transition-colors"
+                className="font-mono text-xs text-[#6B6B6B] hover:text-[#0A0A0A] inline-flex items-center gap-1 transition-colors"
               >
                 medium/@azzakyraihan <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
             <div className="flex flex-col divide-y divide-[#E8E8E8]">
-              {articles.map((post, idx) => (
-                <div key={idx} className="py-3.5 first:pt-0 last:pb-0">
-                  <button 
-                    type="button"
-                    aria-expanded={openBlogIdx === idx}
-                    aria-controls={`blog-panel-${idx}`}
-                    onClick={() => setOpenBlogIdx(openBlogIdx === idx ? null : idx)}
-                    className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group select-none py-1 transition-colors"
-                  >
-                    <span className="text-[14px] sm:text-[14.5px] font-medium text-[#0A0A0A] group-hover:text-neutral-600 transition-colors leading-snug pr-2">
-                      {post.title}
-                    </span>
-                    <div className="shrink-0 text-[#8A8A8A] group-hover:text-[#0A0A0A] transition-colors">
-                      <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-200 ${openBlogIdx === idx ? 'rotate-180' : ''}`} />
-                    </div>
-                  </button>
+              {articles.map((post, idx) => {
+                const formattedDate = post.pubDate
+                  ? new Date(post.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', {
+                      month: 'short',
+                      year: 'numeric',
+                    })
+                  : '';
 
-                  {openBlogIdx === idx && (
-                    <div id={`blog-panel-${idx}`} className="pt-2 pb-1 text-[13.5px] text-[#737373] leading-relaxed">
-                      <p className="mb-2">{post.description}</p>
-                      <a 
-                        href={post.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#0A0A0A] hover:underline"
-                      >
-                        Read on Medium <ArrowUpRight className="w-3 h-3" />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ))}
+                return (
+                  <div key={idx} className="py-3 first:pt-0 last:pb-0">
+                    <button 
+                      type="button"
+                      aria-expanded={openBlogIdx === idx}
+                      aria-controls={`blog-panel-${idx}`}
+                      onClick={() => setOpenBlogIdx(openBlogIdx === idx ? null : idx)}
+                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group select-none rounded-lg px-2.5 py-2 -mx-2.5 hover:bg-[#F5F5F4]/80 transition-colors"
+                    >
+                      <div className="flex flex-col gap-0.5 pr-2">
+                        <span className="text-[15px] font-medium text-[#0A0A0A] group-hover:text-neutral-700 transition-colors leading-snug">
+                          {post.title}
+                        </span>
+                        {formattedDate && formattedDate !== 'Invalid Date' && (
+                          <span className="font-mono text-[11.5px] text-[#6B6B6B]">
+                            {formattedDate}
+                          </span>
+                        )}
+                      </div>
+                      <div className="shrink-0 text-[#6B6B6B] group-hover:text-[#0A0A0A] transition-colors">
+                        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-200 ${openBlogIdx === idx ? 'rotate-180' : ''}`} />
+                      </div>
+                    </button>
+
+                    {openBlogIdx === idx && (
+                      <div id={`blog-panel-${idx}`} className="pt-2 pb-1 text-[14px] text-[#404040] leading-[1.65] max-w-[62ch]">
+                        <p className="mb-2.5">{post.description}</p>
+                        <a 
+                          href={post.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#0A0A0A] hover:underline"
+                        >
+                          Read on Medium <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
           {/* Experience Section */}
-          <section id="experience" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-10 sm:pb-12">
-            <p className="mb-6 font-mono text-[15px] text-[#8A8A8A]">
-              <span className="text-[#B5B5B5]">#</span> experience
+          <section id="experience" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-12 sm:pb-14">
+            <p className="mb-6 font-mono text-[15px] text-[#6B6B6B]">
+              <span className="text-[#9E9E9E]">#</span> experience
             </p>
 
-            <div className="relative ml-2 sm:ml-2.5 border-l border-[#E8E8E8] pl-5 sm:pl-6 space-y-6">
+            <div className="relative ml-2 sm:ml-2.5 border-l border-[#E0E0E0] pl-5 sm:pl-6 space-y-8">
               {experiences.map((exp, index) => (
                 <div key={index} className="relative group">
-                  <div className="absolute -left-[25px] sm:-left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 transition-all duration-200 border-[#D4D4D4] bg-[#FCFCFB] group-hover:border-[#0A0A0A]"></div>
+                  <div className="absolute -left-[25px] sm:-left-[29px] top-2 h-2.5 w-2.5 rounded-full border-2 transition-all duration-200 border-[#C4C4C4] bg-[#FCFCFB] group-hover:border-[#0A0A0A]"></div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[14px] sm:text-[14.5px] font-medium text-[#0A0A0A] leading-snug">
-                      {exp.role} · {exp.company}
-                    </span>
-                    <div className="flex items-center gap-2 font-mono text-[11.5px] text-[#8A8A8A]">
-                      <span>{exp.period}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+                      <span className="text-[15px] font-semibold text-[#0A0A0A] leading-snug">
+                        {exp.role}
+                      </span>
+                      <span className="font-mono text-[12px] text-[#6B6B6B] shrink-0">
+                        {exp.period}
+                      </span>
                     </div>
-                    <ul className="mt-2 space-y-1.5 text-[13px] text-[#737373] leading-relaxed list-disc list-outside pl-3.5">
+                    <span className="text-[13.5px] font-medium text-[#525252]">
+                      {exp.company}
+                    </span>
+                    <ul className="mt-2.5 space-y-2 text-[14px] text-[#404040] leading-[1.65] max-w-[62ch] list-disc list-outside pl-4">
                       {exp.description.map((item, dIdx) => {
                         // Make himasisfoupnvy.com clickable with subtle underline
                         if (item.includes('himasisfoupnvy.com')) {
@@ -681,7 +702,7 @@ export const App: React.FC = () => {
                                 href="https://www.himasisfoupnvy.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[#0A0A0A] underline underline-offset-2 decoration-[#D4D4D4] hover:decoration-[#0A0A0A] transition-colors"
+                                className="text-[#0A0A0A] font-medium underline underline-offset-2 decoration-[#C4C4C4] hover:decoration-[#0A0A0A] transition-colors"
                               >
                                 himasisfoupnvy.com
                               </a>
