@@ -674,10 +674,9 @@ export const App: React.FC = () => {
               <span className="text-[#9E9E9E]">#</span> experience
             </p>
 
-            <div className="relative ml-2 sm:ml-2.5 border-l border-[#E0E0E0] pl-5 sm:pl-6 space-y-8">
+            <div className="flex flex-col divide-y divide-[#E8E8E8]">
               {experiences.map((exp, index) => (
-                <div key={index} className="relative group">
-                  <div className="absolute -left-[25px] sm:-left-[29px] top-2 h-2.5 w-2.5 rounded-full border-2 transition-all duration-200 border-[#C4C4C4] bg-[#FCFCFB] group-hover:border-[#0A0A0A]"></div>
+                <div key={index} className="py-5 first:pt-0 last:pb-0">
                   <div className="flex flex-col gap-1">
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                       <span className="text-[15px] font-semibold text-[#0A0A0A] leading-snug">
@@ -690,13 +689,13 @@ export const App: React.FC = () => {
                     <span className="text-[13.5px] font-medium text-[#525252]">
                       {exp.company}
                     </span>
-                    <ul className="mt-2.5 space-y-2 text-[14px] text-[#404040] leading-[1.65] max-w-[62ch] list-disc list-outside pl-4">
+                    <div className="mt-2.5 space-y-2 text-[14px] text-[#404040] leading-[1.65] max-w-[62ch]">
                       {exp.description.map((item, dIdx) => {
                         // Make himasisfoupnvy.com clickable with subtle underline
                         if (item.includes('himasisfoupnvy.com')) {
                           const parts = item.split('himasisfoupnvy.com');
                           return (
-                            <li key={dIdx}>
+                            <p key={dIdx}>
                               {parts[0]}
                               <a
                                 href="https://www.himasisfoupnvy.com"
@@ -707,12 +706,12 @@ export const App: React.FC = () => {
                                 himasisfoupnvy.com
                               </a>
                               {parts[1]}
-                            </li>
+                            </p>
                           );
                         }
-                        return <li key={dIdx}>{item}</li>;
+                        return <p key={dIdx}>{item}</p>;
                       })}
-                    </ul>
+                    </div>
                   </div>
                 </div>
               ))}
