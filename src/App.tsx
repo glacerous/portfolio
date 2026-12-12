@@ -600,76 +600,78 @@ export const App: React.FC = () => {
 
           {/* Blogs Section */}
           <section id="blogs" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-12 sm:pb-14">
-            <div className="flex items-center justify-between mb-5">
-              <p className="font-mono text-[15px] text-[#6B6B6B]">
-                <span className="text-[#9E9E9E]">#</span> blogs
+            <div className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-y-2.5 sm:gap-x-6 items-baseline">
+              <p className="font-mono text-[14px] text-[#737373]">
+                <span className="text-[#B5B5B5]">#</span> blogs
               </p>
-              <a 
-                href="https://medium.com/@azzakyraihan" 
-                target="_blank" 
-                rel="noreferrer"
-                className="font-mono text-xs text-[#6B6B6B] hover:text-[#0A0A0A] inline-flex items-center gap-1 transition-colors"
-              >
-                medium/@azzakyraihan <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
 
-            <div className="flex flex-col gap-3">
-              {articles.map((post, idx) => {
-                const formattedDate = post.pubDate
-                  ? new Date(post.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', {
-                      month: 'short',
-                      year: 'numeric',
-                    })
-                  : '';
+              <div className="flex flex-col gap-2.5">
+                {articles.map((post, idx) => {
+                  const formattedDate = post.pubDate
+                    ? new Date(post.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', {
+                        month: 'short',
+                        year: 'numeric',
+                      })
+                    : '';
 
-                return (
-                  <a
-                    key={idx}
-                    href={post.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[14.5px] leading-snug"
-                  >
-                    <span className="font-medium text-[#0A0A0A] group-hover:text-[#525252] transition-colors">
-                      {post.title}
-                    </span>
-                    {formattedDate && formattedDate !== 'Invalid Date' && (
-                      <span className="font-mono text-[12.5px] text-[#8A8A8A] shrink-0 tabular-nums">
-                        {formattedDate}
+                  return (
+                    <a
+                      key={idx}
+                      href={post.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[15px] leading-snug"
+                    >
+                      <span className="text-[#0A0A0A] group-hover:text-[#525252] transition-colors">
+                        {post.title}
                       </span>
-                    )}
-                  </a>
-                );
-              })}
+                      {formattedDate && formattedDate !== 'Invalid Date' && (
+                        <span className="text-[14px] text-[#737373] shrink-0 tabular-nums">
+                          {formattedDate}
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+                <a
+                  href="https://medium.com/@azzakyraihan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[14px] text-[#737373] hover:text-[#0A0A0A] inline-flex items-center gap-1 transition-colors w-fit"
+                >
+                  medium/@azzakyraihan <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </section>
 
           {/* Experience Section */}
           <section id="experience" className="scroll-mt-14 sm:scroll-mt-16 w-full pb-12 sm:pb-14">
-            <p className="mb-5 font-mono text-[15px] text-[#6B6B6B]">
-              <span className="text-[#9E9E9E]">#</span> experience
-            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-y-2.5 sm:gap-x-6 items-baseline">
+              <p className="font-mono text-[14px] text-[#737373]">
+                <span className="text-[#B5B5B5]">#</span> experience
+              </p>
 
-            <div className="flex flex-col gap-3">
-              {experiences.map((exp, index) => (
-                <div
-                  key={index}
-                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[14.5px] leading-snug"
-                >
-                  <div>
-                    <span className="font-medium text-[#0A0A0A]">
-                      {exp.company}
-                    </span>
-                    <span className="text-[#737373]">
-                      , {exp.role}
+              <div className="flex flex-col gap-2.5">
+                {experiences.map((exp, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 text-[15px] leading-snug"
+                  >
+                    <div>
+                      <span className="text-[#0A0A0A]">
+                        {exp.company}
+                      </span>
+                      <span className="text-[#737373]">
+                        , {exp.role}
+                      </span>
+                    </div>
+                    <span className="text-[14px] text-[#737373] shrink-0 tabular-nums">
+                      {exp.period}
                     </span>
                   </div>
-                  <span className="font-mono text-[12.5px] text-[#8A8A8A] shrink-0 tabular-nums">
-                    {exp.period}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
 
